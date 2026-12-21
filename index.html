@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Salat</title>
+<meta property="og:title" content="Jadwal Salat" />
+<meta property="og:description" content="Jadwal salat waktu Indonesia — tampilan layar penuh untuk masjid, musala, dan tempat ibadah." />
+<meta property="og:image" content="https://depok.kemenag.go.id/uploads/featured/og_20260414_153030_0cb79f2cbd5448b7d96c.webp" /><meta property="og:url" content="https://masjid.amal.or.id" />
+<meta property="og:logo" content="https://depok.kemenag.go.id/uploads/branding/logo.webp" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="dns-prefetch" href="https://equran.id">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&display=block" rel="stylesheet">
+<style>
+  :root {
+    --green-primary: #00a859;
+    --green-dark: #008a47;
+    --green-light: #21c473;
+    --bg-body: #eaedf2;
+    --bg-panel: #f8f9fa;
+    --bg-header: #ffffff;
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --text-light: #ffffff;
+    --card-border: #e2e8f0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg-body);
+    font-family: 'Google Sans', sans-serif;
+    overflow: hidden;
+  }
+
+  #app {
+    position: absolute; z-index: 1;
+    left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  #header {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 90px;
+    padding: 0 36px;
+    background: var(--bg-header);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 10;
+  }
+
+  .header-left {
+    display: flex; align-items: center; gap: 18px;
+    min-width: 0;
+  }
+  
+  .mosque-logo-img {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+  .mosque-name {
+    min-width: 0;
+  }
+  .mosque-name h1 {
+    font-size: 2rem; font-weight: 700;
+    color: var(--text-dark); line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .mosque-name p {
+    font-size: 1.1rem; color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .header-right {
+    display: flex; align-items: center; gap: 24px;
+  }
+
+  .header-dates {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-dates > div {
+    position: relative;
+    white-space: nowrap;
+  }
+  .header-dates > div:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 20px;
+    background: var(--card-border);
+  }
+  #header-loc-right {
+    font-size: 1rem; color: var(--text-muted); font-weight: 500;
+  }
+  #clock-date {
+    font-size: 1rem; color: var(--text-muted); font-weight: 500;
+  }
+  #hijri-date {
+    font-size: 1.4rem; color: var(--text-dark); font-weight: 700;
+  }
+
+  #clock-box {
+    background: #1a202c;
+    color: var(--text-light);
+    padding: 12px 22px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #clock-time {
+    font-size: 2.2rem; font-weight: 800;
+    letter-spacing: 0.05em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── BODY ────────────────────────────────────── */
+  #body {
+    flex: 1;
+    display: flex;
+    padding: 28px 40px;
+    gap: 36px;
+    overflow: hidden;
+  }
+
+  /* ── LEFT: VIDEO & COUNTDOWN ────────────────────────────── */
+  #panel-left {
+    flex: 1;
+    display: flex; flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  #video-wrapper {
+    flex: 1;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  #video-wrapper iframe, #video-wrapper video {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  #countdown-bar {
+    background: #1a202c;
+    border-radius: 16px;
+    padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--text-light);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  #countdown-bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+  }
+
+  .next-label-box {
+    display: flex; align-items: center; gap: 12px;
+  }
+  
+  .next-label-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .next-label-texts {
+    display: flex; flex-direction: column;
+  }
+  
+  .next-label {
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+  
+  .next-time {
+    font-size: 1.3rem; font-weight: 700; color: var(--green-primary);
+  }
+
+  #countdown-box {
+    text-align: right;
+  }
+  #countdown {
+    font-size: 3.5rem; font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em; line-height: 1;
+  }
+
+  /* ── RIGHT: PRAYER CARDS & INFO ──────────────── */
+  #panel-right {
+    flex: 0 0 440px;
+    display: flex; flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .section-title {
+    font-size: 0.85rem; font-weight: 800; letter-spacing: 0.15em;
+    color: var(--text-muted);
+    padding-left: 6px;
+  }
+
+  #prayer-cards-list {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--bg-header);
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+
+  .prayer-card {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+  .prayer-card.active {
+    background: var(--green-primary);
+    color: var(--text-light);
+    box-shadow: 0 10px 20px rgba(0, 168, 89, 0.3);
+  }
+  .prayer-card.passed { opacity: 0.5; }
+
+  .card-left {
+    display: flex; align-items: center; gap: 12px;
+  }
+  
+  .card-arrow {
+    display: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+  }
+  .prayer-card.active .card-arrow {
+    display: inline-block;
+  }
+
+  .card-name {
+    font-size: 1.15rem; font-weight: 700; color: var(--text-dark);
+  }
+  .prayer-card.active .card-name { color: var(--text-light); }
+
+  .card-time {
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--text-dark); font-variant-numeric: tabular-nums;
+  }
+  .prayer-card.active .card-time { color: var(--text-light); }
+  .card-tz {
+    font-size: 0.65rem; font-weight: 600; color: var(--text-muted);
+    margin-left: 2px;
+  }
+  .prayer-card.active .card-tz { color: rgba(255,255,255,0.7); }
+
+  #extra-prayer-cards {
+    display: flex; gap: 8px;
+  }
+  #extra-prayer-cards > div {
+    flex: 1;
+    background: var(--bg-header);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+  #extra-prayer-cards > div > span:first-child {
+    font-size: 0.8rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.05em;
+  }
+  #extra-prayer-cards > div > span:last-child {
+    font-size: 1.1rem; font-weight: 800; color: var(--green-primary);
+  }
+
+  /* Info Cards */
+  .info-cards-list {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  
+  .info-card {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--bg-header);
+    padding: 12px 16px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    border: 1px solid var(--card-border);
+  }
+  
+  .info-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .info-icon .material-symbols-rounded { font-size: 24px; }
+  
+  .bg-green { background: #00a859; }
+  .bg-purple { background: #8b5cf6; }
+  .bg-red { background: #ef4444; }
+
+  .info-text { flex: 1; min-width: 0; }
+  .info-sub {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--text-muted); margin-bottom: 2px;
+  }
+  .info-title {
+    font-size: 1rem; font-weight: 700; color: var(--text-dark);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ── BOTTOM TICKER ───────────────────────────── */
+  #bottom-bar {
+    display: flex; align-items: stretch;
+    height: 60px;
+    background: var(--green-primary);
+    color: var(--text-light);
+    overflow: hidden;
+  }
+  
+  .ticker-label-container {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 24px;
+    background: var(--green-dark);
+    font-weight: 800; letter-spacing: 0.1em;
+    font-size: 1rem;
+    position: relative;
+  }
+  
+  .ticker-label-container::after {
+    content: '';
+    position: absolute; right: -14px; top: 0; bottom: 0; width: 28px;
+    background: var(--green-dark);
+    transform: skewX(-20deg);
+    z-index: 1;
+  }
+
+  #ticker-text {
+    flex: 1; display: flex; align-items: center;
+    overflow: hidden; white-space: nowrap;
+    font-size: 1.15rem; font-weight: 500;
+  }
+  #ticker-inner { display: inline-block; padding-left: 100%; animation: ticker 90s linear infinite; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
+
+  /* ── NOTIFICATION OVERLAY (ADZAN SCREEN) ────────── */
+  #notification {
+    position: fixed; inset: 0;
+    display: none; z-index: 999;
+    background: var(--green-primary);
+    color: var(--text-light);
+    animation: fadeIn .4s ease;
+  }
+  #notification.show { display: flex; }
+  
+  .notif-left {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+  }
+  
+  #notif-time-display {
+    font-size: 6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  #notif-date-display {
+    font-size: 1.6rem; font-weight: 600; margin-top: 8px; opacity: 0.9;
+  }
+  #notif-hijri-display {
+    font-size: 2rem; font-weight: 700; margin-top: 4px; opacity: 0.9; text-align: left;
+  }
+  
+  .notif-waktu-sholat {
+    font-size: 1.2rem; font-weight: 700; letter-spacing: 0.2em; opacity: 0.8;
+    margin-top: 60px;
+  }
+  #notif-title {
+    font-size: 6rem; font-weight: 800; line-height: 1.1;
+  }
+  
+  #notif-target-time {
+    display: inline-block;
+    background: rgba(0,0,0,0.15);
+    padding: 8px 32px;
+    border-radius: 40px;
+    font-size: 3rem; font-weight: 800;
+    margin-top: 16px;
+    width: max-content;
+  }
+  
+  .notif-location {
+    position: absolute; bottom: 60px; left: 80px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.2rem; font-weight: 600; opacity: 0.9;
+  }
+  
+  .notif-right {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+  }
+  
+  .mosque-circle {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 80px rgba(255,255,255,0.2);
+  }
+  .mosque-circle::before {
+    content: ''; position: absolute; inset: -30px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2); animation: pulseNotif 2s infinite;
+  }
+  .mosque-circle .material-symbols-rounded { font-size: 100px; }
+  
+  @keyframes pulseNotif {
+    0% { transform: scale(0.9); opacity: 1; }
+    100% { transform: scale(1.3); opacity: 0; }
+  }
+  
+  #notif-sub {
+    font-size: 2rem; font-weight: 800; margin-top: 40px; text-align: center;
+  }
+  
+  .sound-wave {
+    display: flex; align-items: center; gap: 6px; height: 50px; margin-top: 30px;
+  }
+  .sound-wave .bar {
+    width: 6px; background: white; border-radius: 3px;
+    animation: sound 1s infinite alternate ease-in-out;
+  }
+  .sound-wave .bar:nth-child(1) { height: 16px; animation-delay: 0.1s; }
+  .sound-wave .bar:nth-child(2) { height: 32px; animation-delay: 0.2s; }
+  .sound-wave .bar:nth-child(3) { height: 50px; animation-delay: 0.3s; }
+  .sound-wave .bar:nth-child(4) { height: 24px; animation-delay: 0.4s; }
+  .sound-wave .bar:nth-child(5) { height: 40px; animation-delay: 0.5s; }
+  .sound-wave .bar:nth-child(6) { height: 16px; animation-delay: 0.6s; }
+  
+  @keyframes sound { 0% { height: 8px; } 100% { height: 50px; } }
+  
+  .lewatii-btn {
+    position: absolute; bottom: 60px; right: 80px;
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.2); padding: 12px 24px; border-radius: 30px;
+    font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s;
+  }
+  .lewatii-btn:hover { background: rgba(0,0,0,0.3); }
+
+
+  /* ── LOADING ─────────────────────────────────── */
+  #loading {
+    position: fixed; inset: 0;
+    background: var(--bg-body);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 9999; gap: 20px;
+    transition: opacity .5s;
+  }
+  #loading.hidden { opacity: 0; pointer-events: none; }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 4px solid var(--card-border);
+    border-top-color: var(--green-primary);
+    border-radius: 50%;
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  #loading p { color: var(--text-muted); font-size: 1rem; font-weight: 600; }
+
+  /* ── SETUP OVERLAY ────────────────────────────── */
+  #setupOverlay {
+    position: fixed; inset: 0;
+    background: var(--bg-body);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 10000;
+  }
+  #setupOverlay.show { display: flex; }
+  #setupCard {
+    background: var(--bg-panel);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 560px;
+    width: calc(100% - 40px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+  #setupCard h2 { margin-bottom: 24px; color: var(--text-dark); }
+  #setupCard .form-group { margin-bottom: 16px; }
+  #setupCard label { display:block; font-size:.8rem; font-weight:700; color:var(--text-dark); margin-bottom:6px; }
+  #setupCard input, #setupCard textarea {
+    width:100%; padding:12px 14px;
+    background:#f9fafb; border:1px solid var(--card-border);
+    border-radius:10px; color:var(--text-dark); font-size:.95rem;
+    font-family:'Google Sans',sans-serif; outline:none;
+  }
+  #setupCard textarea { min-height:80px; resize:vertical; }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spinner"></div>
+  <p id="loading-text">Memuat pengaturan…</p>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification">
+  <div class="notif-left">
+    <div id="notif-time-display">00:00:00</div>
+    <div id="notif-date-display">—</div>
+    <div id="notif-hijri-display">—</div>
+    <div style="flex:1; min-height:20px;"></div>
+    
+    <div class="notif-waktu-sholat" id="notif-waktu-label">WAKTU SHOLAT</div>
+    <div id="notif-title">DZUHUR</div>
+    <div id="notif-target-time">00:00</div>
+    
+    <div class="notif-location">
+      <span class="material-symbols-rounded">location_on</span> 
+      <span id="notif-loc-text">Tempat Ibadah</span>
+    </div>
+  </div>
+  <div class="notif-right">
+    <div class="mosque-circle"><span class="material-symbols-rounded" id="notif-icon">mosque</span></div>
+    <div id="notif-sub">ADZAN BERKUMANDANG</div>
+    <div class="sound-wave" id="notif-soundwave">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+    <div class="lewatii-btn" id="btn-lewati"><span class="material-symbols-rounded">skip_next</span> Lewati</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="header-left">
+      <div id="mosque-icon-container">
+        <!-- Logo here -->
+      </div>
+      <div class="mosque-name">
+        <h1 id="header-mosque-name">Masjid Al-Falah</h1>
+        <p id="header-mosque-sub">Sub Title</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="header-dates">
+        <div id="header-loc-right">Malang</div>
+        <div id="clock-date">Sabtu, 31 Januari 2026</div>
+        <div id="hijri-date">شعبان 1447 12</div>
+      </div>
+      <div id="clock-box">
+        <div id="clock-time">00:00:00</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div id="body">
+
+    <!-- LEFT: VIDEO & COUNTDOWN -->
+    <div id="panel-left">
+      <div id="video-wrapper">
+        <!-- Video iframe/tag will be inserted here -->
+      </div>
+      
+      <div id="countdown-bar">
+        <div class="next-label-box">
+          <div class="next-label-icon"><span class="material-symbols-rounded" style="color:var(--green-light)">schedule</span></div>
+          <div class="next-label-texts">
+            <div class="next-label">MENUJU <span id="next-prayer-name">SUBUH</span></div>
+            <div class="next-time" id="next-prayer-time">00:00</div>
+          </div>
+        </div>
+        <div id="countdown-box">
+          <div id="countdown">00:00:00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: INFO + PRAYER CARDS -->
+    <div id="panel-right">
+      <div class="section-title">JADWAL SHOLAT</div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div id="prayer-cards-list">
+          <!-- Cards injected by JS -->
+        </div>
+        <div id="extra-prayer-cards">
+          <div>
+            <span>IMSAK</span>
+            <span id="waktu-imsak">--:--</span>
+          </div>
+          <div>
+            <span>BERBUKA</span>
+            <span id="waktu-berbuka">--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:4px;">INFORMASI</div>
+      <div id="info-cards-wrapper" style="flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: thin; scrollbar-color: var(--card-border) transparent;">
+        <div class="info-cards-list" id="info-cards-list">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM TICKER -->
+  <div id="bottom-bar">
+    <div class="ticker-label-container">INFO</div>
+    <div id="ticker-text"><span id="ticker-inner"></span></div>
+  </div>
+
+</div>
+
+<!-- SETUP OVERLAY -->
+<div id="setupOverlay">
+  <div id="setupCard">
+    <h2>Setup Aplikasi</h2>
+    <form id="setupForm">
+      <div class="form-group">
+        <label for="setup_mosque_name">Nama Masjid</label>
+        <input type="text" id="setup_mosque_name" required>
+      </div>
+      <div class="form-group">
+        <label for="setup_sub_name">Sub-Judul</label>
+        <input type="text" id="setup_sub_name" required>
+      </div>
+      <div class="form-group">
+        <label for="setup_location">Lokasi</label>
+        <input type="text" id="setup_location" required>
+      </div>
+      <div class="form-group">
+        <label for="setup_provinsi">Provinsi</label>
+        <input type="text" id="setup_provinsi" required>
+      </div>
+      <div class="form-group">
+        <label for="setup_kabkota">Kabupaten / Kota</label>
+        <input type="text" id="setup_kabkota" required>
+      </div>
+      <div class="form-group">
+        <label for="setup_admin_password">Password Admin (minimal 4 karakter)</label>
+        <input type="password" id="setup_admin_password" required minlength="4">
+      </div>
+      <div class="form-group">
+        <label for="setup_iqamah_delay">Jeda Iqamah (menit)</label>
+        <input type="number" id="setup_iqamah_delay" min="1" max="60" value="10">
+      </div>
+      <div class="form-group">
+        <label for="setup_ticker_speed">Kecepatan Ticker (detik)</label>
+        <input type="number" id="setup_ticker_speed" min="10" max="300" value="120">
+      </div>
+      <div class="form-group">
+        <label for="setup_video_url">URL Video / Playlist (opsional)</label>
+        <input type="text" id="setup_video_url" placeholder="https://www.youtube.com/watch?v=...">
+      </div>
+      <div class="form-group">
+        <label for="setup_default_image_url">URL Gambar Default (opsional)</label>
+        <input type="url" id="setup_default_image_url">
+      </div>
+      <div class="form-group">
+        <label for="setup_adhan_url">URL Audio Adhan (opsional)</label>
+        <input type="url" id="setup_adhan_url">
+      </div>
+      <div class="form-group">
+        <label for="setup_logo_url">URL Logo (opsional)</label>
+        <input type="url" id="setup_logo_url">
+      </div>
+      <div class="form-group">
+        <label for="setup_ticker_messages">Pesan Ticker (satu per baris, gunakan {variabel})</label>
+        <textarea id="setup_ticker_messages"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="setup_masjid_info">Info Masjid (JSON array)</label>
+        <textarea id="setup_masjid_info"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;">Simpan & Lanjutkan</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ────────────────────────────────────────────
+let IQAMAH_DELAY_MIN = 10;
+const NOTIF_DURATION_MS = 60000;
+const PRAYER_KEYS   = ['subuh','dzuhur','ashar','maghrib','isya'];
+const PRAYER_LABELS = { subuh:'SUBUH', dzuhur:'DZUHUR', ashar:'ASHAR', maghrib:'MAGHRIB', isya:'ISYA' };
+
+function getTZ() {
+  const offset = -new Date().getTimezoneOffset() / 60;
+  return offset === 7 ? 'WIB' : offset === 8 ? 'WITA' : offset === 9 ? 'WIT' : 'WIB';
+}
+
+// ── STATE ─────────────────────────────────────────────
+let todaySchedule = null;
+let appSettings = null;
+let notifShown = {};
+let currentNotifTimeout = null;
+let notifIqamahTarget = null;
+let allJadwal = null;
+let lastDate = -1;
+
+// ── LOCAL STORAGE SETTINGS ─────────────────────────────
+const SETTINGS_KEY = 'salat_settings';
+const ADMIN_PASSWORD_KEY = 'salat_admin_password';
+
+const DEFAULT_SETTINGS = {
+  mosque_name: 'Masjid Raya',
+  sub_name: 'Pelayanan Terpadu',
+  location: 'Kota Depok, Jawa Barat',
+  provinsi: 'Jawa Barat',
+  kabkota: 'Kota Depok',
+  iqamah_delay: '10',
+  ticker_speed: '120',
+  video_url: '',
+  default_image_url: 'https://depok.kemenag.go.id/uploads/featured/og_20260414_153030_0cb79b2cbd5448b7d96c.webp',
+  logo_url: '',
+  adhan_url: '',
+  ticker_messages: JSON.stringify([
+    'Selamat datang di {mosque_name}',
+    'Jadwal hari ini — Imsak: {imsak}  |  Subuh: {subuh}  |  Dzuhur: {dzuhur}  |  Ashar: {ashar}  |  Maghrib: {maghrib}  |  Isya: {isya}',
+    'Iqamah dilaksanakan {iqamah_delay} menit setelah azan',
+    '"Sesungguhnya salat itu kewajiban yang telah ditentukan waktunya atas orang-orang beriman." — QS. An-Nisa: 103',
+    'Mohon matikan atau silent handphone selama di area ibadah',
+    'Gaga kebersihan dan ketertiban tempat ibadah — semoga ibadah kita diterima Allah SWT'
+  ], null, 2),
+  masjid_info: JSON.stringify([
+    { icon: 'groups', sub: 'PENGURUS', title: 'Pengurus' },
+    { icon: 'menu_book', sub: 'KAJIAN RUTIN', title: "Setiap Ba'da Maghrib" },
+    { icon: 'location_on', sub: 'ALAMAT', title: 'Kota Depok, Jawa Barat' }
+  ], null, 2)
+};
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+
+function saveSettings(s) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+}
+
+function showSetupOverlay() {
+  document.getElementById('setupOverlay').classList.add('show');
+}
+
+function hideSetupOverlay() {
+  document.getElementById('setupOverlay').classList.remove('show');
+}
+
+function initSetupForm() {
+  document.getElementById('setup_mosque_name').value = DEFAULT_SETTINGS.mosque_name || '';
+  document.getElementById('setup_sub_name').value = DEFAULT_SETTINGS.sub_name || '';
+  document.getElementById('setup_location').value = DEFAULT_SETTINGS.location || '';
+  document.getElementById('setup_provinsi').value = DEFAULT_SETTINGS.provinsi || '';
+  document.getElementById('setup_kabkota').value = DEFAULT_SETTINGS.kabkota || '';
+  document.getElementById('setup_iqamah_delay').value = DEFAULT_SETTINGS.iqamah_delay || 10;
+  document.getElementById('setup_ticker_speed').value = DEFAULT_SETTINGS.ticker_speed || 120;
+  document.getElementById('setup_video_url').value = DEFAULT_SETTINGS.video_url || '';
+  document.getElementById('setup_default_image_url').value = DEFAULT_SETTINGS.default_image_url || '';
+  document.getElementById('setup_adhan_url').value = DEFAULT_SETTINGS.adhan_url || '';
+  document.getElementById('setup_logo_url').value = DEFAULT_SETTINGS.logo_url || '';
+  document.getElementById('setup_ticker_messages').value = DEFAULT_SETTINGS.ticker_messages || '';
+  document.getElementById('setup_masjid_info').value = DEFAULT_SETTINGS.masjid_info || '';
+}
+
+function setupFormSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const mosque_name = form.setup_mosque_name.value.trim();
+  const sub_name = form.setup_sub_name.value.trim();
+  const location = form.setup_location.value.trim();
+  const provinsi = form.setup_provinsi.value.trim();
+  const kabkota = form.setup_kabkota.value.trim();
+  const admin_password = form.setup_admin_password.value;
+  if (!mosque_name || !sub_name || !location || !provinsi || !kabkota) {
+    alert('Harus diisi semua field nama, sub-judul, lokasi, provinsi, dan kabupaten/kota.');
+    return;
+  }
+  if (admin_password.length < 4) {
+    alert('Password admin minimal 4 karakter.');
+    return;
+  }
+
+  const settings = Object.assign({}, DEFAULT_SETTINGS, {
+    mosque_name,
+    sub_name,
+    location,
+    provinsi,
+    kabkota,
+    iqamah_delay: form.setup_iqamah_delay.value || '10',
+    ticker_speed: form.setup_ticker_speed.value || '120',
+    video_url: form.setup_video_url.value.trim(),
+    default_image_url: form.setup_default_image_url.value.trim(),
+    adhan_url: form.setup_adhan_url.value.trim(),
+    logo_url: form.setup_logo_url.value.trim(),
+    ticker_messages: form.setup_ticker_messages.value,
+    masjid_info: form.setup_masjid_info.value
+  });
+  saveSettings(settings);
+  try { localStorage.setItem(ADMIN_PASSWORD_KEY, admin_password); } catch(e) {}
+  hideSetupOverlay();
+  fetchData();
+}
+
+// ── FETCH ─────────────────────────────────────────────
+function hideLoading() {
+  const el = document.getElementById('loading');
+  if (el) el.classList.add('hidden');
+}
+
+// Safety: pastikan loading hilang max 10 detik
+setTimeout(hideLoading, 10000);
+
+async function fetchData() {
+  let loadingText;
+  try { loadingText = document.getElementById('loading-text'); } catch(e) {}
+
+  // Cek apakah sudah ada settings tersimpan
+  const settings = loadSettings();
+  if (!settings) {
+    showSetupOverlay();
+    hideLoading();
+    return;
+  }
+
+  // Gunakan settings dari localStorage
+  appSettings = settings;
+  IQAMAH_DELAY_MIN = parseInt(appSettings.iqamah_delay) || 10;
+  if (loadingText) loadingText.textContent = 'Memuat jadwal salat…';
+  initAppPartial();
+
+  // Ambil jadwal dari API equran.id (GET)
+  try {
+    const url = 'https://equran.id/api/v2/shalat?provinsi=' + encodeURIComponent(appSettings.provinsi || 'Jawa Barat') + '&kabkota=' + encodeURIComponent(appSettings.kabkota || 'Kota Depok');
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (json.code !== 200) throw new Error('API error');
+    const jadwal = json.data.jadwal;
+    allJadwal = jadwal;
+    const todayNum = new Date().getDate();
+    todaySchedule = jadwal.find(j => parseInt(j.tanggal) === todayNum) || jadwal[0];
+    initSchedule();
+  } catch (e) {
+    showError('Gagal memuat jadwal salat.');
+  }
+}
+
+function showError(msg) {
+  try {
+    const el = document.getElementById('loading-text');
+    if (el) el.textContent = msg;
+  } catch(e) {}
+  setTimeout(hideLoading, 2800);
+}
+
+
+
+// ── INIT ──────────────────────────────────────────────
+function autoScaleApp() {
+  const app = document.getElementById('app');
+  const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  app.style.width = (window.innerWidth / scale) + 'px';
+  app.style.height = (window.innerHeight / scale) + 'px';
+  app.style.transform = `translate(-50%, -50%) scale(${scale})`;
+}
+window.addEventListener('resize', autoScaleApp);
+autoScaleApp();
+
+function initAppPartial() {
+  // Tampilkan UI segera dengan data settings (tanpa jadwal salat)
+  document.getElementById('header-mosque-name').textContent = appSettings.mosque_name || '';
+  document.getElementById('header-mosque-sub').textContent = appSettings.sub_name || '';
+  const loc = appSettings.location || 'Malang';
+  document.getElementById('header-loc-right').textContent = loc;
+  document.getElementById('notif-loc-text').textContent = loc;
+  
+  initLogo();
+  initTicker();
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Info cards
+  let infoList = [];
+  try { infoList = JSON.parse(appSettings.masjid_info); } catch(e) {}
+  if (!Array.isArray(infoList) || infoList.length === 0) {
+    infoList = [
+      { icon: 'groups', sub: 'PENGURUS', title: 'Pengurus' },
+      { icon: 'menu_book', sub: 'KAJIAN RUTIN', title: 'Setiap Ba\'da Maghrib' },
+      { icon: 'location_on', sub: 'ALAMAT', title: loc }
+    ];
+  }
+  const infoContainer = document.getElementById('info-cards-list');
+  infoContainer.innerHTML = '';
+  const colors = ['bg-green', 'bg-purple', 'bg-red'];
+  infoList.forEach((item, i) => {
+    const c = colors[i % colors.length];
+    infoContainer.innerHTML += `
+      <div class="info-card">
+         <div class="info-icon ${c}"><span class="material-symbols-rounded">${item.icon || 'info'}</span></div>
+         <div class="info-text">
+            <div class="info-sub">${item.sub || ''}</div>
+            <div class="info-title">${item.title || ''}</div>
+         </div>
+      </div>
+    `;
+  });
+  
+  initVideoPlayer(appSettings.video_url);
+  // Schedule-independent layout done — now hide loading
+  document.getElementById('loading').classList.add('hidden');
+  setTimeout(initInfoScroll, 500);
+
+}
+
+function initSchedule() {
+  if (!todaySchedule) return;
+  renderPrayerCards();
+  initTicker(); // re-render ticker with schedule variables filled
+  updateClock(); // refresh countdown
+}
+
+let infoScrollInterval;
+function initInfoScroll() {
+  const wrapper = document.getElementById('info-cards-wrapper');
+  const list = document.getElementById('info-cards-list');
+  
+  if (infoScrollInterval) clearInterval(infoScrollInterval);
+  list.style.transform = `translateY(0)`;
+  
+  if (list.scrollHeight > wrapper.clientHeight) {
+    list.innerHTML += list.innerHTML; // Clone for seamless scroll
+    let y = 0;
+    const speed = 0.5;
+    const maxScroll = list.scrollHeight / 2;
+    
+    setTimeout(() => {
+      infoScrollInterval = setInterval(() => {
+        y += speed;
+        if (y >= maxScroll) y = 0;
+        list.style.transform = `translateY(-${y}px)`;
+      }, 16);
+    }, 3000);
+  }
+}
+
+// ── LOGO / FAVICON / OG ──────────────────────────────
+function initLogo() {
+  const mosqueName = appSettings.mosque_name || '';
+  const logoUrl = appSettings.logo_url || '';
+  
+  document.title = `Jadwal Salat — ${mosqueName}`;
+
+  if (logoUrl) {
+    const container = document.getElementById('mosque-icon-container');
+    container.innerHTML = `<img class="mosque-logo-img" src="${logoUrl}" alt="${mosqueName}">`;
+  } else {
+    // Default mock logo
+    document.getElementById('mosque-icon-container').innerHTML = `
+      <div style="width:60px; height:60px; background:var(--green-primary); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white;">
+        <span class="material-symbols-rounded" style="font-size:36px;">mosque</span>
+      </div>
+    `;
+  }
+}
+
+// ── CLOCK ─────────────────────────────────────────────
+const HARI  = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  
+  const tz = getTZ();
+  const timeStr = `${h}:${m}:${s} <span style="font-size: 1.2rem; font-weight: 600; opacity: 0.8; vertical-align: middle; margin-left: 5px;">${tz}</span>`;
+  document.getElementById('clock-time').innerHTML = timeStr;
+  
+  // Also update notification clock if shown
+  if(document.getElementById('notification').classList.contains('show')) {
+      document.getElementById('notif-time-display').innerHTML = timeStr;
+  }
+  
+  // Midnight detection — reset notifShown & update todaySchedule
+  const todayNum = now.getDate();
+  if (todayNum !== lastDate && allJadwal) {
+    lastDate = todayNum;
+    notifShown = {};
+    todaySchedule = allJadwal.find(j => parseInt(j.tanggal) === todayNum) || allJadwal[0];
+    if (todaySchedule) {
+      renderPrayerCards();
+      initTicker();
+    }
+  }
+  if (lastDate === -1) lastDate = todayNum;
+  
+  const dateStr = `${HARI[now.getDay()]}, ${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('clock-date').textContent = dateStr;
+  document.getElementById('notif-date-display').textContent = dateStr;
+
+  try {
+    const hijriStr = now.toLocaleDateString('id-ID-u-ca-islamic', { day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('hijri-date').textContent = hijriStr;
+    document.getElementById('notif-hijri-display').textContent = hijriStr;
+  } catch(e) {}
+
+  if (todaySchedule) updatePrayerStatus(now);
+}
+
+// ── PRAYER STATUS ─────────────────────────────────────
+function toMin(t) { if (!t) return 0; const [h,m]=t.split(':').map(Number); return h*60+m; }
+function toDisp(min) { return `${String(Math.floor(min/60)).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`; }
+
+function updatePrayerStatus(now) {
+  const curMin = now.getHours()*60 + now.getMinutes();
+  const curSec = curMin*60 + now.getSeconds();
+
+  // Find next prayer
+  let nextKey = null, nextMin = Infinity;
+  for (const k of PRAYER_KEYS) {
+    const t = toMin(todaySchedule[k]);
+    if (t*60 > curSec && t < nextMin) { nextMin = t; nextKey = k; }
+  }
+
+  // Countdown display
+  if (nextKey) {
+    const rem = nextMin*60 - curSec;
+    const rh = Math.floor(rem/3600), rm2 = Math.floor((rem%3600)/60), rs = rem%60;
+    document.getElementById('countdown').textContent =
+      `${String(rh).padStart(2,'0')}:${String(rm2).padStart(2,'0')}:${String(rs).padStart(2,'0')}`;
+    document.getElementById('next-prayer-name').textContent = PRAYER_LABELS[nextKey];
+    document.getElementById('next-prayer-time').innerHTML = todaySchedule[nextKey] + ` <span style="font-size:0.7rem; font-weight:600; opacity:0.7;">${getTZ()}</span>`;
+  } else {
+    document.getElementById('countdown').textContent = '—';
+    document.getElementById('next-prayer-name').textContent = 'ISYA (SELESAI)';
+    document.getElementById('next-prayer-time').innerHTML = '—';
+  }
+
+  // Highlight active prayer card
+  let activePrayer = null;
+  for (const k of PRAYER_KEYS) {
+    if (toMin(todaySchedule[k]) <= curMin) activePrayer = k;
+  }
+  document.querySelectorAll('.prayer-card').forEach(card => {
+    const k = card.dataset.key;
+    const t = toMin(todaySchedule[k]);
+    card.classList.remove('active','passed');
+    if (k === activePrayer) card.classList.add('active');
+    else if (t <= curMin) card.classList.add('passed');
+  });
+
+  // Trigger notifications
+  for (const k of PRAYER_KEYS) {
+    const t = toMin(todaySchedule[k]);
+    const diff = curSec - t*60;
+    if (diff >= 0 && diff < 60 && !notifShown[k]) {
+      notifShown[k] = true;
+      triggerNotif('prayer', k, todaySchedule[k]);
+    }
+    const iqSec = (t + IQAMAH_DELAY_MIN)*60;
+    const iqDiff = curSec - iqSec;
+    if (iqDiff >= 0 && iqDiff < 60 && !notifShown[k+'_iq']) {
+      notifShown[k+'_iq'] = true;
+      triggerNotif('iqamah', k, toDisp(t + IQAMAH_DELAY_MIN));
+    }
+  }
+
+  // Live iqamah countdown inside notif is replaced by static target time in this design
+}
+
+// ── RENDER PRAYER CARDS ───────────────────────────────
+function renderPrayerCards() {
+  const panel = document.getElementById('prayer-cards-list');
+  const tz = getTZ();
+  
+  panel.innerHTML = PRAYER_KEYS.map(k => `
+    <div class="prayer-card" data-key="${k}">
+      <div class="card-left">
+         <span class="card-arrow material-symbols-rounded">arrow_forward</span>
+         <span class="card-name">${PRAYER_LABELS[k]}</span>
+      </div>
+      <div class="card-time">${todaySchedule[k]} <span class="card-tz">${tz}</span></div>
+    </div>
+  `).join('');
+  
+  const imsakEl = document.getElementById('waktu-imsak');
+  if (imsakEl) imsakEl.innerHTML = (todaySchedule['imsak'] || '--:--') + ` <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">${tz}</span>`;
+  const berbukaEl = document.getElementById('waktu-berbuka');
+  if (berbukaEl) berbukaEl.innerHTML = (todaySchedule['maghrib'] || '--:--') + ` <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">${tz}</span>`;
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────
+function triggerNotif(type, key, time) {
+  const notif = document.getElementById('notification');
+  
+  document.getElementById('notif-title').textContent = PRAYER_LABELS[key];
+  document.getElementById('notif-target-time').textContent = time;
+
+  if (type === 'prayer') {
+    document.getElementById('notif-waktu-label').textContent = 'WAKTU SHOLAT';
+    document.getElementById('notif-sub').textContent = 'ADZAN BERKUMANDANG';
+    document.getElementById('notif-icon').textContent = 'mosque';
+    document.getElementById('notif-soundwave').style.display = 'flex';
+    // Play adhan sound if URL configured
+    if (appSettings.adhan_url && appSettings.adhan_url.trim() !== '') {
+      try {
+        const audio = new Audio(appSettings.adhan_url);
+        audio.play().catch(function(){});
+      } catch(e) {}
+    }
+  } else {
+    document.getElementById('notif-waktu-label').textContent = 'WAKTU IQAMAH';
+    document.getElementById('notif-sub').textContent = 'IQAMAH BERKUMANDANG';
+    document.getElementById('notif-icon').textContent = 'check_circle';
+    document.getElementById('notif-soundwave').style.display = 'none';
+  }
+  
+  notif.classList.add('show');
+  if (currentNotifTimeout) clearTimeout(currentNotifTimeout);
+  currentNotifTimeout = setTimeout(() => notif.classList.remove('show'), NOTIF_DURATION_MS);
+}
+
+document.getElementById('btn-lewati').addEventListener('click', () => {
+  document.getElementById('notification').classList.remove('show');
+  if (currentNotifTimeout) clearTimeout(currentNotifTimeout);
+});
+
+// ── TICKER ────────────────────────────────────────────
+function initTicker() {
+  const t = todaySchedule || {};
+  let rawMsgs = [];
+  try {
+    rawMsgs = JSON.parse(appSettings.ticker_messages);
+  } catch(e) {
+    rawMsgs = ['Selamat datang'];
+  }
+  if (!Array.isArray(rawMsgs)) rawMsgs = [appSettings.ticker_messages];
+
+  const msgs = rawMsgs.map(msg => {
+    return msg
+      .replace(/{mosque_name}/g, appSettings.mosque_name || '')
+      .replace(/{iqamah_delay}/g, IQAMAH_DELAY_MIN)
+      .replace(/{imsak}/g, t.imsak || '--:--')
+      .replace(/{subuh}/g, t.subuh || '--:--')
+      .replace(/{dzuhur}/g, t.dzuhur || '--:--')
+      .replace(/{ashar}/g, t.ashar || '--:--')
+      .replace(/{maghrib}/g, t.maghrib || '--:--')
+      .replace(/{isya}/g, t.isya || '--:--');
+  });
+  
+  const text = [...msgs,...msgs].join('     ✦     ');
+  const inner = document.getElementById('ticker-inner');
+  inner.textContent = text;
+  
+  const speed = appSettings.ticker_speed || 120;
+  inner.style.animationDuration = `${speed}s`;
+}
+
+// ── VIDEO PLAYER (YouTube IFrame API) ─────────────────
+let ytPlayer = null;
+let ytVideoConfig = null; 
+
+function parseYouTubeUrl(url) {
+  if (!url || url.trim() === '') return null;
+  const plMatch = url.match(/[?&]list=([a-zA-Z0-9_-]+)/i);
+  const vidMatch = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+  if (plMatch && plMatch[1]) return { type: 'playlist', id: plMatch[1], videoId: vidMatch ? vidMatch[1] : null };
+  if (vidMatch && vidMatch[1]) return { type: 'video', id: vidMatch[1] };
+  return null;
+}
+
+function initVideoPlayer(url) {
+  const wrapper = document.getElementById('video-wrapper');
+  if (!url || url.trim() === '') {
+    const defaultImg = appSettings.default_image_url;
+    if (defaultImg && defaultImg.trim() !== '') {
+      wrapper.innerHTML = `<img src="${defaultImg}" style="width: 100%; height: 100%; object-fit: cover;">`;
+    } else {
+      wrapper.innerHTML = `
+        <div style="opacity: 0.1; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">
+          <span class="material-symbols-rounded" style="font-size: 150px; color: white;">videocam_off</span>
+        </div>
+      `;
+    }
+    return;
+  }
+  ytVideoConfig = parseYouTubeUrl(url);
+  if (ytVideoConfig) {
+    wrapper.innerHTML = '<div id="yt-player"></div>';
+    if (!window.YT || !window.YT.Player) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    } else {
+      createYTPlayer();
+    }
+  } else {
+    wrapper.innerHTML = `<video src="${url}" autoplay muted loop playsinline></video>`;
+  }
+}
+
+function onYouTubeIframeAPIReady() { createYTPlayer(); }
+
+function createYTPlayer() {
+  if (!ytVideoConfig) return;
+  const playerVars = { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, rel: 0, showinfo: 0, playsinline: 1, origin: window.location.origin };
+  if (ytVideoConfig.type === 'playlist') {
+    playerVars.listType = 'playlist'; playerVars.list = ytVideoConfig.id; playerVars.loop = 1;
+  } else {
+    playerVars.loop = 1; playerVars.playlist = ytVideoConfig.id;
+  }
+  const videoId = ytVideoConfig.type === 'video' ? ytVideoConfig.id : (ytVideoConfig.videoId || undefined);
+  ytPlayer = new YT.Player('yt-player', {
+    videoId: videoId, width: '100%', height: '100%', playerVars: playerVars,
+    events: { onReady: e => { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); }, onStateChange: onPlayerStateChange, onError: onPlayerError }
+  });
+}
+
+function onPlayerStateChange(event) {
+  const player = event.target;
+  switch (event.data) {
+    case YT.PlayerState.ENDED:
+      if (ytVideoConfig && ytVideoConfig.type === 'playlist') {
+        const playlist = player.getPlaylist();
+        const currentIndex = player.getPlaylistIndex();
+        if (playlist && currentIndex >= playlist.length - 1) player.playVideoAt(0);
+        else player.nextVideo();
+      } else {
+        player.seekTo(0, true); player.playVideo();
+      }
+      break;
+    case YT.PlayerState.PAUSED:
+      setTimeout(() => { if (player.getPlayerState && player.getPlayerState() === 2) player.playVideo(); }, 200);
+      break;
+    case YT.PlayerState.CUED: player.playVideo(); break;
+  }
+}
+
+function onPlayerError(event) {
+  if (ytVideoConfig && ytVideoConfig.type === 'playlist') {
+    try { const playlist = event.target.getPlaylist(); if (playlist && playlist.length > 1) { event.target.nextVideo(); return; } } catch (e) {}
+  }
+  const wrapper = document.getElementById('video-wrapper');
+  wrapper.innerHTML = `
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; gap:12px; opacity:0.5; color:white;">
+      <span class="material-symbols-rounded" style="font-size: 48px;">error</span>
+      <p style="font-size:.8rem; text-align:center;">Video tidak dapat diputar</p>
+    </div>
+  `;
+}
+
+// ── START ─────────────────────────────────────────────
+initSetupForm();
+document.getElementById('setupForm').addEventListener('submit', setupFormSubmit);
+fetchData();
+</script>
+</body>
+</html>
