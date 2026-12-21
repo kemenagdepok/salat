@@ -48,7 +48,7 @@
     transform-origin: center center;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: auto;
   }
 
   /* ── HEADER ─────────────────────────────────── */
@@ -579,51 +579,53 @@
     z-index: 10000;
   }
   #setupOverlay.show { display: flex; }
-  #setupCard {
-    background: var(--bg-panel);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 50px 40px;
-    max-width: 600px;
-    width: calc(100% - 80px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    animation: cardIn .4s ease-out;
-    /* Allow scrolling if form content overflows */
-    @media (max-width: 400px) {
-      overflow-y: auto;
-    }
+  #setupContainer {
+    max-width: 100%;
+    padding: 40px 24px;
+    background: var(--bg-body);
   }
-  #setupCard h2 { margin-bottom: 32px; color: var(--text-dark); }
-  #setupCard .form-group { margin-bottom: 20px; }
-  #setupCard label { display:block; font-size:.8rem; font-weight:700; color:var(--text-dark); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em; }
+  #setupCard {
+    /* "Without box" look - full width, no border, no rounded corners */
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    max-width: 100%;
+    width: 100%;
+    box-shadow: none;
+    animation: none;
+    margin: 0;
+    /* Fill the container, allow scrolling if needed */
+    overflow-y: auto;
+  }
+  #setupCard h2 { margin: 0 0 24px 0; color: var(--text-dark); font-size: 1.5rem; text-align: center; }
+  #setupCard .form-group { margin: 0 0 20px 0; }
+  #setupCard label { display:block; font-size:.8rem; font-weight:700; color:var(--text-dark); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em; width:100%; text-align: left; }
   #setupCard input, #setupCard textarea {
     width:100%; padding:14px 16px;
     background:#f8f9fa; border:1px solid var(--card-border);
-    border-radius:12px; color:var(--text-dark); font-size:.95rem;
+    border-radius:4px; color:var(--text-dark); font-size:.95rem;
     font-family:'Google Sans',sans-serif; outline:none;
-    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
   }
   #setupCard input:focus, #setupCard textarea:focus {
     border-color: var(--green-primary);
     box-shadow: 0 0 0 3px rgba(0,168,89,0.15);
   }
-  #setupCard textarea { min-height:100px; resize:vertical; }
+  #setupCard textarea { min-height:120px; resize:vertical; }
   #setupCard .btn-primary {
     display: block;
     width: 100%;
-    padding: 16px;
+    padding: 14px;
     background: var(--green-primary);
     color: #fff;
     border: none;
-    border-radius: 12px;
+    border-radius: 4px;
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
-    margin-top: 10px;
-    transition: background var(--transition-speed), transform var(--transition-speed);
+    margin: 24px 0 0 0;
   }
-  #setupCard .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
-  #setupCard .btn-primary:active { transform: translateY(0); }
+  #setupCard .btn-primary:hover { background: var(--green-light); }
   #setupCard .btn-primary:hover { background: var(--green-light); }
 </style>
 </head>
