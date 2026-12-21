@@ -146,6 +146,11 @@
     display: flex; flex-direction: column;
     gap: 18px;
     min-width: 0;
+    /* Overflow for tall content on small screens */
+    overflow-y: auto;
+    @media (min-width: 1200px) {
+      overflow-y: visible;
+    }
   }
 
   #video-wrapper {
@@ -216,6 +221,18 @@
     display: flex; flex-direction: column;
     gap: 20px;
     min-width: 0;
+    /* 3-column grid on desktop (width > 1200px) */
+    @media (min-width: 1200px) {
+      flex: 1;
+      max-height: 100%;
+      overflow: hidden;
+      /* Grid layout: 3 cards per row on large screens */
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto auto;
+      gap: 20px;
+      /* Cards inside will be prayer cards or info cards */
+    }
   }
 
   .section-title {
@@ -230,22 +247,14 @@
     padding: 16px;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-    max-height: 600px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--card-border) transparent;
-  }
-
-  /* Scrollbar styling for prayer cards */
-  #prayer-cards-list::-webkit-scrollbar {
-    width: 6px;
-  }
-  #prayer-cards-list::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  #prayer-cards-list::-webkit-scrollbar-thumb {
-    background-color: var(--card-border);
-    border-radius: 20px;
+    /* 3-column grid on desktop */
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      overflow: hidden;
+      /* Convert to grid */
+      display: grid;
+    }
   }
 
   .prayer-card {
@@ -255,6 +264,11 @@
     background: transparent;
     transition: all var(--transition-speed) ease;
     cursor: pointer;
+    /* On desktop grid, cards should fill their grid cell */
+    @media (min-width: 1200px) {
+      width: 100%;
+      justify-content: flex-start;
+    }
   }
   .prayer-card:hover { background: rgba(0,168,89,0.05); }
   .prayer-card.active {
@@ -303,6 +317,10 @@
     border: 1px solid var(--card-border);
     transition: all var(--transition-speed) ease;
     cursor: grab;
+    /* On desktop grid, cards should fill their grid cell */
+    @media (min-width: 1200px) {
+      width: 100%;
+    }
   }
   .info-card:hover { border-color: var(--green-primary); transform: translateY(-2px); }
   .info-card:active { cursor: grabbing; }
@@ -335,6 +353,15 @@
     padding: 16px;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    /* 3-column grid on desktop - show up to 3 info cards side by side */
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      overflow: hidden;
+      /* Convert to grid */
+      display: grid;
+      max-height: none;
+    }
     max-height: 400px;
     overflow-y: auto;
     scrollbar-width: thin;
@@ -561,6 +588,10 @@
     width: calc(100% - 80px);
     box-shadow: 0 20px 60px rgba(0,0,0,0.15);
     animation: cardIn .4s ease-out;
+    /* Allow scrolling if form content overflows */
+    @media (max-width: 400px) {
+      overflow-y: auto;
+    }
   }
   #setupCard h2 { margin-bottom: 32px; color: var(--text-dark); }
   #setupCard .form-group { margin-bottom: 20px; }
