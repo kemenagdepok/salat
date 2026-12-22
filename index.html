@@ -1736,9 +1736,9 @@ function renderPrayerCards() {
   `).join('');
   
   const imsakEl = document.getElementById('waktu-imsak');
-  if (imsakEl) imsakEl.innerHTML = (todaySchedule['imsak'] || '--:--') + ` <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">${tz}</span>`;
+  if (imsakEl) imsakEl.innerHTML = (todaySchedule['imsak'] || '--:--') + ` <span class="card-tz">${tz}</span>`;
   const berbukaEl = document.getElementById('waktu-berbuka');
-  if (berbukaEl) berbukaEl.innerHTML = (todaySchedule['maghrib'] || '--:--') + ` <span style="font-size:0.75rem; font-weight:600; color:var(--text-muted);">${tz}</span>`;
+  if (berbukaEl) berbukaEl.innerHTML = (todaySchedule['maghrib'] || '--:--') + ` <span class="card-tz">${tz}</span>`;
 }
 
 // ── NOTIFICATIONS ─────────────────────────────────────
