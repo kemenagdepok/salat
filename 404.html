@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Halaman Tidak Ditemukan</title>
+  <meta property="og:title" content="404 - Halaman Tidak Ditemukan" />
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root {
+      --green-primary: #00a859;
+      --green-dark: #008a47;
+      --green-light: #21c473;
+      --bg-body: #f8f9fa;
+      --bg-panel: #ffffff;
+      --bg-header: #f1f3f5;
+      --text-dark: #212529;
+      --text-muted: #6c757d;
+      --text-light: #ffffff;
+      --card-border: #dee2e6;
+      --transition-speed: 0.3s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    .material-symbols-rounded {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg-body);
+      font-family: 'Google Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    #app {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 50%;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+
+    #header {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 90px;
+      padding: 0 36px;
+      background: var(--bg-header);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 10;
+    }
+
+    .header-left {
+      display: flex; align-items: center; gap: 18px;
+      min-width: 0;
+    }
+
+    .mosque-logo-img {
+      width: 54px; height: 54px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    .mosque-name {
+      min-width: 0;
+    }
+    .mosque-name h1 {
+      font-size: 2rem; font-weight: 700;
+      color: var(--text-dark); line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ── BODY ────────────────────────────────────── */
+    #body {
+      flex: 1;
+      display: flex;
+      padding: 28px 40px;
+      gap: 36px;
+      overflow: hidden;
+    }
+
+    /* ── LEFT: EMPTY/AREA ────────────────────────────── */
+    #panel-left {
+      flex: 1;
+      display: flex; flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* ── RIGHT: 404 CONTENT ──────────────────────────── */
+    #panel-right {
+      flex: 0 0 440px;
+      display: flex; flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .section-title {
+      font-size: 0.85rem; font-weight: 800; letter-spacing: 0.15em;
+      color: var(--text-muted);
+      padding-left: 6px;
+    }
+
+    .error-code {
+      font-size: 12rem; font-weight: 800;
+      color: var(--green-primary);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .error-title {
+      font-size: 2.5rem; font-weight: 700;
+      color: var(--text-dark);
+      margin: 16px 0;
+    }
+
+    .error-desc {
+      font-size: 1.1rem; color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .error-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 32px;
+      padding: 12px 24px;
+      background: var(--green-primary);
+      color: var(--text-light);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .error-btn:hover { background: var(--green-dark); }
+    .error-btn:focus-visible {
+      outline: 2px solid var(--text-light);
+      outline-offset: 4px;
+    }
+
+    .ticker-label-container {
+      display: none;
+    }
+
+    .ticker-text { display: none; }
+
+    @media (max-width: 1200px) {
+      #app { width: 100%; height: 100%; margin: 0; padding: 0; }
+      #header { height: auto; padding: 24px; }
+      #body { padding: 20px; gap: 20px; }
+      #panel-left { flex: none; order: 2; }
+      #panel-right { flex: none; order: 1; width: 100%; }
+      .error-code { font-size: 8rem; }
+      .error-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div class="header-left">
+        <svg class="mosque-logo-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="22" x2="21" y2="22"/>
+          <line x1="6" y1="18" x2="6" y2="11"/>
+          <line x1="10" y1="18" x2="10" y2="11"/>
+          <line x1="14" y1="18" x2="14" y2="11"/>
+          <polygon points="12 2 20 7 4 7"/>
+        </svg>
+        <h1 class="mosque-name">Masjid Al amal</h1>
+      </div>
+    </header>
+
+    <div id="body">
+      <div id="panel-left"></div>
+
+      <div id="panel-right">
+        <div class="section-title">404</div>
+
+        <div class="error-code">404</div>
+        <div class="error-title">Halaman Tidak Ditemukan</div>
+
+        <p class="error-desk">
+          Maaf, halaman yang Anda cari tidak tersedia atau telah dipindahkan.
+          <br><br>
+          Kembali ke <strong>Beranda</strong> untuk melanjutkan.
+        </p>
+
+        <button class="error-btn" onclick="window.location='/'>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/><line x1="5" y1="12" x2="11" y2="12"/>
+          </svg>
+          Kembali Beranda
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
