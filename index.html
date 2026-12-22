@@ -761,6 +761,114 @@
     line-height: 1.4;
   }
 
+  /* Visual repeatable editors */
+  .repeat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .repeat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .repeat-row input {
+    flex: 1;
+    min-width: 0;
+  }
+  .icon-btn {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #667085;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn:hover {
+    border-color: #f04438;
+    color: #d92d20;
+    background: #fef3f2;
+  }
+  .add-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    padding: 9px 14px;
+    border: 1px dashed #98a2b3;
+    border-radius: 10px;
+    background: transparent;
+    color: #344054;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .add-btn svg { width: 16px; height: 16px; }
+  .add-btn:hover {
+    border-color: var(--green-primary);
+    color: var(--green-dark);
+    background: rgba(0, 168, 89, 0.06);
+  }
+
+  /* Info masjid item row */
+  .info-row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    gap: 10px;
+    align-items: end;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e7ebf0;
+    border-radius: 12px;
+  }
+  .info-row .form-group { gap: 5px; }
+  .info-row .mini-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #setupCard select {
+    width: 100%;
+    height: 46px;
+    padding: 0 38px 0 14px;
+    background-color: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    font-family: 'Google Sans', sans-serif;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  #setupCard select:hover { border-color: #b3bcc7; }
+  #setupCard select:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 4px rgba(0, 168, 89, 0.14);
+  }
+
+  @media (max-width: 680px) {
+    .info-row { grid-template-columns: 1fr; align-items: stretch; }
+    .info-row .icon-btn { justify-self: end; }
+  }
+
   /* Sticky action bar */
   .setup-actions {
     position: sticky;
@@ -1049,14 +1157,22 @@
         </div>
         <div class="form-grid">
           <div class="form-group full">
-            <label class="form-label" for="setup_ticker_messages">Pesan Ticker</label>
-            <textarea id="setup_ticker_messages" placeholder="Satu pesan per baris..."></textarea>
-            <span class="field-hint">Satu pesan per baris. Gunakan variabel seperti {mosque_name}, {subuh}, {dzuhur}, {iqamah_delay}.</span>
+            <label class="form-label">Pesan Ticker <span class="req">*</span></label>
+            <div class="repeat-list" id="setup_ticker_list"></div>
+            <button type="button" class="add-btn" id="setup_add_ticker">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Pesan
+            </button>
+            <span class="field-hint">Gunakan variabel seperti {mosque_name}, {subuh}, {dzuhur}, {iqamah_delay} agar terisi otomatis.</span>
           </div>
           <div class="form-group full">
-            <label class="form-label" for="setup_masjid_info">Info Masjid (JSON array)</label>
-            <textarea id="setup_masjid_info" class="code" placeholder='[{"icon":"groups","sub":"PENGURUS","title":"Pengurus"}]'></textarea>
-            <span class="field-hint">Array JSON berisi kartu informasi yang tampil di panel kanan.</span>
+            <label class="form-label">Info Masjid</label>
+            <div class="repeat-list" id="setup_info_list"></div>
+            <button type="button" class="add-btn" id="setup_add_info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Info
+            </button>
+            <span class="field-hint">Kartu informasi yang tampil di panel kanan layar. Pilih ikon lalu isi label dan judulnya.</span>
           </div>
         </div>
       </section>
@@ -1146,6 +1262,123 @@ function hideSetupOverlay() {
   document.getElementById('setupOverlay').classList.remove('show');
 }
 
+// ── VISUAL EDITORS (Ticker & Info Masjid) ─────────────
+const INFO_ICON_OPTIONS = [
+  ['groups', 'Pengurus / Jamaah'],
+  ['menu_book', 'Kajian / Ilmu'],
+  ['location_on', 'Alamat / Lokasi'],
+  ['schedule', 'Jadwal / Waktu'],
+  ['campaign', 'Pengumuman'],
+  ['phone', 'Kontak'],
+  ['event', 'Acara'],
+  ['volunteer_activism', 'Donasi / Sosial'],
+  ['mosque', 'Masjid'],
+  ['info', 'Informasi']
+];
+
+const ICON_TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+function addTickerRow(value) {
+  const list = document.getElementById('setup_ticker_list');
+  const row = document.createElement('div');
+  row.className = 'repeat-row';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'ticker-input';
+  input.placeholder = 'Contoh: Selamat datang di {mosque_name}';
+  input.value = value || '';
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'icon-btn';
+  remove.setAttribute('aria-label', 'Hapus pesan');
+  remove.innerHTML = ICON_TRASH_SVG;
+  remove.addEventListener('click', () => row.remove());
+
+  row.append(input, remove);
+  list.appendChild(row);
+  return input;
+}
+
+function addInfoRow(item) {
+  item = item || {};
+  const list = document.getElementById('setup_info_list');
+  const row = document.createElement('div');
+  row.className = 'info-row';
+
+  const iconGroup = document.createElement('div');
+  iconGroup.className = 'form-group';
+  const iconLabel = document.createElement('label');
+  iconLabel.className = 'mini-label';
+  iconLabel.textContent = 'Ikon';
+  const select = document.createElement('select');
+  select.className = 'info-icon-select';
+  const options = INFO_ICON_OPTIONS.slice();
+  if (item.icon && !options.some(o => o[0] === item.icon)) {
+    options.push([item.icon, item.icon]);
+  }
+  options.forEach(([val, text]) => {
+    const opt = document.createElement('option');
+    opt.value = val;
+    opt.textContent = text;
+    select.appendChild(opt);
+  });
+  select.value = item.icon || 'groups';
+  iconGroup.append(iconLabel, select);
+
+  const subGroup = document.createElement('div');
+  subGroup.className = 'form-group';
+  const subLabel = document.createElement('label');
+  subLabel.className = 'mini-label';
+  subLabel.textContent = 'Label Kecil';
+  const subInput = document.createElement('input');
+  subInput.type = 'text';
+  subInput.className = 'info-sub-input';
+  subInput.placeholder = 'Contoh: PENGURUS';
+  subInput.value = item.sub || '';
+  subGroup.append(subLabel, subInput);
+
+  const titleGroup = document.createElement('div');
+  titleGroup.className = 'form-group';
+  const titleLabel = document.createElement('label');
+  titleLabel.className = 'mini-label';
+  titleLabel.textContent = 'Judul / Isi';
+  const titleInput = document.createElement('input');
+  titleInput.type = 'text';
+  titleInput.className = 'info-title-input';
+  titleInput.placeholder = 'Contoh: Pengurus Masjid';
+  titleInput.value = item.title || '';
+  titleGroup.append(titleLabel, titleInput);
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'icon-btn';
+  remove.setAttribute('aria-label', 'Hapus info');
+  remove.innerHTML = ICON_TRASH_SVG;
+  remove.addEventListener('click', () => row.remove());
+
+  row.append(iconGroup, subGroup, titleGroup, remove);
+  list.appendChild(row);
+  return subInput;
+}
+
+function collectTickerMessages() {
+  return [...document.querySelectorAll('#setup_ticker_list .ticker-input')]
+    .map(input => input.value.trim())
+    .filter(Boolean);
+}
+
+function collectMasjidInfo() {
+  return [...document.querySelectorAll('#setup_info_list .info-row')]
+    .map(row => ({
+      icon: row.querySelector('.info-icon-select').value,
+      sub: row.querySelector('.info-sub-input').value.trim(),
+      title: row.querySelector('.info-title-input').value.trim()
+    }))
+    .filter(item => item.sub || item.title);
+}
+
 function initSetupForm() {
   document.getElementById('setup_mosque_name').value = DEFAULT_SETTINGS.mosque_name || '';
   document.getElementById('setup_sub_name').value = DEFAULT_SETTINGS.sub_name || '';
@@ -1158,8 +1391,23 @@ function initSetupForm() {
   document.getElementById('setup_default_image_url').value = DEFAULT_SETTINGS.default_image_url || '';
   document.getElementById('setup_adhan_url').value = DEFAULT_SETTINGS.adhan_url || '';
   document.getElementById('setup_logo_url').value = DEFAULT_SETTINGS.logo_url || '';
-  document.getElementById('setup_ticker_messages').value = DEFAULT_SETTINGS.ticker_messages || '';
-  document.getElementById('setup_masjid_info').value = DEFAULT_SETTINGS.masjid_info || '';
+
+  // Visual editor: Pesan Ticker
+  const tickerList = document.getElementById('setup_ticker_list');
+  tickerList.innerHTML = '';
+  let tickerMessages = [];
+  try { tickerMessages = JSON.parse(DEFAULT_SETTINGS.ticker_messages); } catch (e) {}
+  if (!Array.isArray(tickerMessages)) tickerMessages = [DEFAULT_SETTINGS.ticker_messages || ''];
+  if (tickerMessages.length === 0) tickerMessages = [''];
+  tickerMessages.forEach(msg => addTickerRow(msg));
+
+  // Visual editor: Info Masjid
+  const infoList = document.getElementById('setup_info_list');
+  infoList.innerHTML = '';
+  let infoItems = [];
+  try { infoItems = JSON.parse(DEFAULT_SETTINGS.masjid_info); } catch (e) {}
+  if (!Array.isArray(infoItems)) infoItems = [];
+  infoItems.forEach(item => addInfoRow(item));
 }
 
 function setupFormSubmit(e) {
@@ -1179,6 +1427,12 @@ function setupFormSubmit(e) {
     alert('Password admin minimal 4 karakter.');
     return;
   }
+  const tickerMessages = collectTickerMessages();
+  if (tickerMessages.length === 0) {
+    alert('Isi minimal satu pesan ticker.');
+    return;
+  }
+  const masjidInfo = collectMasjidInfo();
 
   const settings = Object.assign({}, DEFAULT_SETTINGS, {
     mosque_name,
@@ -1192,8 +1446,8 @@ function setupFormSubmit(e) {
     default_image_url: form.setup_default_image_url.value.trim(),
     adhan_url: form.setup_adhan_url.value.trim(),
     logo_url: form.setup_logo_url.value.trim(),
-    ticker_messages: form.setup_ticker_messages.value,
-    masjid_info: form.setup_masjid_info.value
+    ticker_messages: JSON.stringify(tickerMessages, null, 2),
+    masjid_info: JSON.stringify(masjidInfo, null, 2)
   });
   saveSettings(settings);
   try { localStorage.setItem(ADMIN_PASSWORD_KEY, admin_password); } catch(e) {}
@@ -1652,6 +1906,14 @@ function onPlayerError(event) {
 
 // ── START ─────────────────────────────────────────────
 initSetupForm();
+document.getElementById('setup_add_ticker').addEventListener('click', () => {
+  const input = addTickerRow('');
+  input.focus();
+});
+document.getElementById('setup_add_info').addEventListener('click', () => {
+  const input = addInfoRow();
+  input.focus();
+});
 document.getElementById('setupForm').addEventListener('submit', setupFormSubmit);
 fetchData();
 </script>
