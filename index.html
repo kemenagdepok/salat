@@ -34,6 +34,21 @@
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+  }
+
   html, body {
     width: 100%; height: 100%;
     background: var(--bg-body);
@@ -573,61 +588,243 @@
 
   /* ── SETUP OVERLAY ────────────────────────────── */
   #setupOverlay {
-    position: fixed; inset: 0;
-    background: var(--bg-body);
-    display: none;
-    align-items: center; justify-content: center;
+    position: fixed;
+    inset: 0;
     z-index: 10000;
+    display: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background:
+      radial-gradient(1100px 380px at 50% -140px, rgba(0, 168, 89, 0.10), transparent 70%),
+      var(--bg-body);
   }
-  #setupOverlay.show { display: flex; }
-  #setupContainer {
-    max-width: 100%;
-    padding: 40px 24px;
-    background: var(--bg-body);
-  }
+  #setupOverlay.show { display: block; }
+
   #setupCard {
-    /* "Without box" look - full width, no border, no rounded corners */
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 24px 24px;
     background: transparent;
     border: none;
     border-radius: 0;
-    padding: 0;
-    max-width: 100%;
-    width: 100%;
     box-shadow: none;
-    animation: none;
-    margin: 0;
-    /* Fill the container, allow scrolling if needed */
-    overflow-y: auto;
+    overflow: visible;
   }
-  #setupCard h2 { margin: 0 0 24px 0; color: var(--text-dark); font-size: 1.5rem; text-align: center; }
-  #setupCard .form-group { margin: 0 0 20px 0; }
-  #setupCard label { display:block; font-size:.8rem; font-weight:700; color:var(--text-dark); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em; width:100%; text-align: left; }
-  #setupCard input, #setupCard textarea {
-    width:100%; padding:14px 16px;
-    background:#f8f9fa; border:1px solid var(--card-border);
-    border-radius:4px; color:var(--text-dark); font-size:.95rem;
-    font-family:'Google Sans',sans-serif; outline:none;
-  }
-  #setupCard input:focus, #setupCard textarea:focus {
-    border-color: var(--green-primary);
-    box-shadow: 0 0 0 3px rgba(0,168,89,0.15);
-  }
-  #setupCard textarea { min-height:120px; resize:vertical; }
-  #setupCard .btn-primary {
+
+  .setup-icon {
     display: block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Hero */
+  .setup-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .setup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(0, 168, 89, 0.10);
+    color: var(--green-dark);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .setup-badge .setup-icon { width: 18px; height: 18px; }
+  .setup-hero h2 {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .setup-hero p {
+    margin: 0;
+    max-width: 560px;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  /* Sections (flat, tanpa kotak) */
+  .setup-section { margin-bottom: 34px; }
+  .setup-section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .setup-section-head .setup-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--green-primary);
+    flex-shrink: 0;
+  }
+  .setup-section-head h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: 0.02em;
+  }
+  .setup-section-head .sub {
+    margin-left: auto;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #344054;
+  }
+  .form-label .req { color: #e5484d; }
+  .form-label .opt {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg-header);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+
+  #setupCard input,
+  #setupCard textarea {
     width: 100%;
-    padding: 14px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    font-family: 'Google Sans', sans-serif;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  #setupCard input { height: 46px; }
+  #setupCard input::placeholder,
+  #setupCard textarea::placeholder { color: #98a2b3; }
+  #setupCard input:hover,
+  #setupCard textarea:hover { border-color: #b3bcc7; }
+  #setupCard input:focus,
+  #setupCard textarea:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 4px rgba(0, 168, 89, 0.14);
+  }
+  #setupCard textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  #setupCard textarea.code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .field-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Sticky action bar */
+  .setup-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px -24px 0;
+    padding: 14px 24px;
+    background: rgba(248, 249, 250, 0.92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--card-border);
+  }
+  .setup-actions .action-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  #setupForm .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-width: 220px;
+    padding: 13px 26px;
     background: var(--green-primary);
     color: #fff;
     border: none;
-    border-radius: 4px;
+    border-radius: 10px;
+    font-family: 'Google Sans', sans-serif;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.98rem;
     cursor: pointer;
-    margin: 24px 0 0 0;
+    box-shadow: 0 6px 16px rgba(0, 168, 89, 0.25);
+    transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
   }
-  #setupCard .btn-primary:hover { background: var(--green-light); }
-  #setupCard .btn-primary:hover { background: var(--green-light); }
+  #setupForm .btn-primary .setup-icon { width: 20px; height: 20px; }
+  #setupForm .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 168, 89, 0.30);
+  }
+  #setupForm .btn-primary:active { transform: translateY(0); }
+
+  @media (max-width: 680px) {
+    #setupCard { padding: 32px 16px 16px; }
+    .setup-hero h2 { font-size: 1.55rem; }
+    .setup-hero p { font-size: 0.92rem; }
+    .form-grid { grid-template-columns: 1fr; gap: 16px; }
+    .setup-section-head .sub { display: none; }
+    .setup-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      margin-left: -16px;
+      margin-right: -16px;
+      padding: 12px 16px;
+    }
+    .setup-actions .action-note { text-align: center; }
+    #setupForm .btn-primary { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -755,65 +952,122 @@
 <!-- SETUP OVERLAY -->
 <div id="setupOverlay">
   <div id="setupCard">
-    <h2>Setup Aplikasi</h2>
+    <div class="setup-hero">
+      <span class="setup-badge">
+        <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+        Jadwal Salat TV Masjid
+      </span>
+      <h2>Setup Aplikasi</h2>
+      <p>Lengkapi pengaturan dasar masjid di bawah ini. Pengaturan disimpan di browser perangkat ini dan dapat diubah kembali kapan saja.</p>
+    </div>
+
     <form id="setupForm">
-      <div class="form-group">
-        <label for="setup_mosque_name">Nama Masjid</label>
-        <input type="text" id="setup_mosque_name" required>
+      <section class="setup-section">
+        <div class="setup-section-head">
+          <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <h3>Identitas Masjid</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="setup_mosque_name">Nama Masjid <span class="req">*</span></label>
+            <input type="text" id="setup_mosque_name" placeholder="Contoh: Masjid Raya Al-Muttaqin" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="setup_sub_name">Sub-Judul <span class="req">*</span></label>
+            <input type="text" id="setup_sub_name" placeholder="Contoh: Pelayanan Terpadu" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <div class="setup-section-head">
+          <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <h3>Lokasi &amp; Jadwal Salat</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="setup_provinsi">Provinsi <span class="req">*</span></label>
+            <input type="text" id="setup_provinsi" placeholder="Contoh: Jawa Barat" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setup_kabkota">Kabupaten / Kota <span class="req">*</span></label>
+            <input type="text" id="setup_kabkota" placeholder="Contoh: Kota Depok" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="setup_location">Lokasi <span class="req">*</span></label>
+            <input type="text" id="setup_location" placeholder="Contoh: Jl. Raya Sawangan, Kota Depok" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setup_iqamah_delay">Jeda Iqamah (menit)</label>
+            <input type="number" id="setup_iqamah_delay" min="1" max="60" value="10">
+            <span class="field-hint">Waktu antara azan dan iqamah.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setup_ticker_speed">Kecepatan Ticker (detik)</label>
+            <input type="number" id="setup_ticker_speed" min="10" max="300" value="120">
+            <span class="field-hint">Durasi satu putaran teks berjalan.</span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="setup_admin_password">Password Admin <span class="req">*</span></label>
+            <input type="password" id="setup_admin_password" placeholder="Minimal 4 karakter" minlength="4" required>
+            <span class="field-hint">Digunakan untuk membuka pengaturan kembali.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <div class="setup-section-head">
+          <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <h3>Media &amp; Tampilan</h3>
+          <span class="sub">Opsional</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="setup_video_url">URL Video / Playlist</label>
+            <input type="text" id="setup_video_url" placeholder="https://www.youtube.com/watch?v=...">
+            <span class="field-hint">Video latar di panel kiri (YouTube atau MP4).</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setup_default_image_url">URL Gambar Default</label>
+            <input type="url" id="setup_default_image_url" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setup_logo_url">URL Logo</label>
+            <input type="url" id="setup_logo_url" placeholder="https://...">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="setup_adhan_url">URL Audio Adhan</label>
+            <input type="url" id="setup_adhan_url" placeholder="https://...">
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <div class="setup-section-head">
+          <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          <h3>Ticker &amp; Info Masjid</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="setup_ticker_messages">Pesan Ticker</label>
+            <textarea id="setup_ticker_messages" placeholder="Satu pesan per baris..."></textarea>
+            <span class="field-hint">Satu pesan per baris. Gunakan variabel seperti {mosque_name}, {subuh}, {dzuhur}, {iqamah_delay}.</span>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="setup_masjid_info">Info Masjid (JSON array)</label>
+            <textarea id="setup_masjid_info" class="code" placeholder='[{"icon":"groups","sub":"PENGURUS","title":"Pengurus"}]'></textarea>
+            <span class="field-hint">Array JSON berisi kartu informasi yang tampil di panel kanan.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="setup-actions">
+        <span class="action-note">Pengaturan tersimpan di browser perangkat ini.</span>
+        <button type="submit" class="btn-primary">
+          <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          Simpan &amp; Lanjutkan
+        </button>
       </div>
-      <div class="form-group">
-        <label for="setup_sub_name">Sub-Judul</label>
-        <input type="text" id="setup_sub_name" required>
-      </div>
-      <div class="form-group">
-        <label for="setup_location">Lokasi</label>
-        <input type="text" id="setup_location" required>
-      </div>
-      <div class="form-group">
-        <label for="setup_provinsi">Provinsi</label>
-        <input type="text" id="setup_provinsi" required>
-      </div>
-      <div class="form-group">
-        <label for="setup_kabkota">Kabupaten / Kota</label>
-        <input type="text" id="setup_kabkota" required>
-      </div>
-      <div class="form-group">
-        <label for="setup_admin_password">Password Admin (minimal 4 karakter)</label>
-        <input type="password" id="setup_admin_password" required minlength="4">
-      </div>
-      <div class="form-group">
-        <label for="setup_iqamah_delay">Jeda Iqamah (menit)</label>
-        <input type="number" id="setup_iqamah_delay" min="1" max="60" value="10">
-      </div>
-      <div class="form-group">
-        <label for="setup_ticker_speed">Kecepatan Ticker (detik)</label>
-        <input type="number" id="setup_ticker_speed" min="10" max="300" value="120">
-      </div>
-      <div class="form-group">
-        <label for="setup_video_url">URL Video / Playlist (opsional)</label>
-        <input type="text" id="setup_video_url" placeholder="https://www.youtube.com/watch?v=...">
-      </div>
-      <div class="form-group">
-        <label for="setup_default_image_url">URL Gambar Default (opsional)</label>
-        <input type="url" id="setup_default_image_url">
-      </div>
-      <div class="form-group">
-        <label for="setup_adhan_url">URL Audio Adhan (opsional)</label>
-        <input type="url" id="setup_adhan_url">
-      </div>
-      <div class="form-group">
-        <label for="setup_logo_url">URL Logo (opsional)</label>
-        <input type="url" id="setup_logo_url">
-      </div>
-      <div class="form-group">
-        <label for="setup_ticker_messages">Pesan Ticker (satu per baris, gunakan {variabel})</label>
-        <textarea id="setup_ticker_messages"></textarea>
-      </div>
-      <div class="form-group">
-        <label for="setup_masjid_info">Info Masjid (JSON array)</label>
-        <textarea id="setup_masjid_info"></textarea>
-      </div>
-      <button type="submit" class="btn-primary" style="width:100%;">Simpan & Lanjutkan</button>
     </form>
   </div>
 </div>
@@ -883,7 +1137,9 @@ function saveSettings(s) {
 }
 
 function showSetupOverlay() {
-  document.getElementById('setupOverlay').classList.add('show');
+  const overlay = document.getElementById('setupOverlay');
+  overlay.classList.add('show');
+  overlay.scrollTop = 0;
 }
 
 function hideSetupOverlay() {
