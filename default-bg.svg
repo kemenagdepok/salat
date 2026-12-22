@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#052e21"/>
+      <stop offset="0.5" stop-color="#007a40"/>
+      <stop offset="1" stop-color="#00a859"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#8ff5c0" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#8ff5c0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pattern" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M36 4 L68 36 L36 68 L4 36 Z" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1.5"/>
+      <circle cx="36" cy="36" r="6" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1.5"/>
+    </pattern>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03301f"/>
+      <stop offset="1" stop-color="#022418"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#pattern)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+
+  <!-- Mosque silhouette -->
+  <g fill="url(#dome)" opacity="0.92">
+    <!-- ground -->
+    <path d="M0 712 C220 676 420 692 600 690 C800 688 980 670 1200 700 L1200 800 L0 800 Z"/>
+    <!-- main dome -->
+    <path d="M600 318 C532 372 486 444 486 520 L714 520 C714 444 668 372 600 318 Z"/>
+    <!-- dome base -->
+    <rect x="468" y="516" width="264" height="176" rx="10"/>
+    <!-- finial -->
+    <rect x="595" y="238" width="10" height="86" rx="5"/>
+    <circle cx="600" cy="230" r="13"/>
+    <path d="M600 190 C612 202 612 216 600 224 C588 216 588 202 600 190 Z"/>
+    <!-- arch door -->
+    <path d="M566 692 L566 612 C566 590 580 574 600 574 C620 574 634 590 634 612 L634 692 Z" fill="#00a859" opacity="0.55"/>
+    <!-- side arches -->
+    <path d="M492 692 L492 612 C492 598 500 588 512 588 C524 588 532 598 532 612 L532 692 Z" fill="#00a859" opacity="0.35"/>
+    <path d="M668 692 L668 612 C668 598 676 588 688 588 C700 588 708 598 708 612 L708 692 Z" fill="#00a859" opacity="0.35"/>
+    <!-- left minaret -->
+    <rect x="360" y="470" width="28" height="222" rx="6"/>
+    <rect x="352" y="446" width="44" height="30" rx="6"/>
+    <path d="M360 446 L374 394 L388 446 Z"/>
+    <circle cx="374" cy="386" r="7"/>
+    <!-- right minaret -->
+    <rect x="812" y="470" width="28" height="222" rx="6"/>
+    <rect x="804" y="446" width="44" height="30" rx="6"/>
+    <path d="M812 446 L826 394 L840 446 Z"/>
+    <circle cx="826" cy="386" r="7"/>
+  </g>
+</svg>
