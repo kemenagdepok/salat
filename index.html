@@ -1176,7 +1176,7 @@
       </section>
 
       <div class="setup-actions">
-        <span class="action-note">Pengaturan tersimpan di browser perangkat ini.</span>
+        <span class="action-note">Pengaturan tersimpan di browser perangkat ini. Untuk mengubah lagi, buka URL dengan tambahan <strong>?setup</strong>.</span>
         <button type="submit" class="btn-primary">
           <svg class="setup-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
           Simpan &amp; Lanjutkan
@@ -1206,6 +1206,7 @@ let currentNotifTimeout = null;
 let notifIqamahTarget = null;
 let allJadwal = null;
 let lastDate = -1;
+let setupModeRequested = new URLSearchParams(window.location.search).has('setup');
 
 // ── LOCAL STORAGE SETTINGS ─────────────────────────────
 const SETTINGS_KEY = 'salat_settings';
@@ -1377,25 +1378,30 @@ function collectMasjidInfo() {
     .filter(item => item.sub || item.title);
 }
 
-function initSetupForm() {
-  document.getElementById('setup_mosque_name').value = DEFAULT_SETTINGS.mosque_name || '';
-  document.getElementById('setup_sub_name').value = DEFAULT_SETTINGS.sub_name || '';
-  document.getElementById('setup_location').value = DEFAULT_SETTINGS.location || '';
-  document.getElementById('setup_provinsi').value = DEFAULT_SETTINGS.provinsi || '';
-  document.getElementById('setup_kabkota').value = DEFAULT_SETTINGS.kabkota || '';
-  document.getElementById('setup_iqamah_delay').value = DEFAULT_SETTINGS.iqamah_delay || 10;
-  document.getElementById('setup_ticker_speed').value = DEFAULT_SETTINGS.ticker_speed || 120;
-  document.getElementById('setup_video_url').value = DEFAULT_SETTINGS.video_url || '';
-  document.getElementById('setup_default_image_url').value = DEFAULT_SETTINGS.default_image_url || '';
-  document.getElementById('setup_adhan_url').value = DEFAULT_SETTINGS.adhan_url || '';
-  document.getElementById('setup_logo_url').value = DEFAULT_SETTINGS.logo_url || '';
+function initSetupForm(settings) {
+  const s = Object.assign({}, DEFAULT_SETTINGS, settings || {});
+  document.getElementById('setup_mosque_name').value = s.mosque_name || '';
+  document.getElementById('setup_sub_name').value = s.sub_name || '';
+  document.getElementById('setup_location').value = s.location || '';
+  document.getElementById('setup_provinsi').value = s.provinsi || '';
+  document.getElementById('setup_kabkota').value = s.kabkota || '';
+  document.getElementById('setup_iqamah_delay').value = s.iqamah_delay || 10;
+  document.getElementById('setup_ticker_speed').value = s.ticker_speed || 120;
+  document.getElementById('setup_video_url').value = s.video_url || '';
+  document.getElementById('setup_default_image_url').value = s.default_image_url || '';
+  document.getElementById('setup_adhan_url').value = s.adhan_url || '';
+  document.getElementById('setup_logo_url').value = s.logo_url || '';
+
+  let adminPassword = '';
+  try { adminPassword = localStorage.getItem(ADMIN_PASSWORD_KEY) || ''; } catch (e) {}
+  document.getElementById('setup_admin_password').value = adminPassword;
 
   // Visual editor: Pesan Ticker
   const tickerList = document.getElementById('setup_ticker_list');
   tickerList.innerHTML = '';
   let tickerMessages = [];
-  try { tickerMessages = JSON.parse(DEFAULT_SETTINGS.ticker_messages); } catch (e) {}
-  if (!Array.isArray(tickerMessages)) tickerMessages = [DEFAULT_SETTINGS.ticker_messages || ''];
+  try { tickerMessages = JSON.parse(s.ticker_messages); } catch (e) {}
+  if (!Array.isArray(tickerMessages)) tickerMessages = [s.ticker_messages || ''];
   if (tickerMessages.length === 0) tickerMessages = [''];
   tickerMessages.forEach(msg => addTickerRow(msg));
 
@@ -1403,7 +1409,7 @@ function initSetupForm() {
   const infoList = document.getElementById('setup_info_list');
   infoList.innerHTML = '';
   let infoItems = [];
-  try { infoItems = JSON.parse(DEFAULT_SETTINGS.masjid_info); } catch (e) {}
+  try { infoItems = JSON.parse(s.masjid_info); } catch (e) {}
   if (!Array.isArray(infoItems)) infoItems = [];
   infoItems.forEach(item => addInfoRow(item));
 }
@@ -1449,6 +1455,14 @@ function setupFormSubmit(e) {
   });
   saveSettings(settings);
   try { localStorage.setItem(ADMIN_PASSWORD_KEY, admin_password); } catch(e) {}
+  setupModeRequested = false;
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('setup')) {
+      url.searchParams.delete('setup');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
+  } catch(e) {}
   hideSetupOverlay();
   fetchData();
 }
@@ -1466,9 +1480,10 @@ async function fetchData() {
   let loadingText;
   try { loadingText = document.getElementById('loading-text'); } catch(e) {}
 
-  // Cek apakah sudah ada settings tersimpan
+  // Cek apakah sudah ada settings tersimpan atau mode edit via ?setup
   const settings = loadSettings();
-  if (!settings) {
+  if (!settings || setupModeRequested) {
+    if (settings) initSetupForm(settings);
     showSetupOverlay();
     hideLoading();
     return;
@@ -1913,7 +1928,7 @@ function onPlayerError(event) {
 }
 
 // ── START ─────────────────────────────────────────────
-initSetupForm();
+initSetupForm(loadSettings());
 document.getElementById('setup_add_ticker').addEventListener('click', () => {
   const input = addTickerRow('');
   input.focus();
